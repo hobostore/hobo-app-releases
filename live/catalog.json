@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "apps": [
+    {
+      "id": "yak",
+      "tag": "android-r1",
+      "version": "1.0.12",
+      "code": 13,
+      "bytes": 1124240,
+      "sha256": "9bd530e4cb612b9eafb4fc5c1257e34dbabd2d0c73af5be20070118c746fd78b",
+      "minSdk": 26,
+      "abis": [],
+      "iconSha256": "ff55ad704fdc51ae58fcedaf56e42fcebcf5599a635d632caf25f8c5291b4af2",
+      "available": true,
+      "note": ""
+    },
+    {
+      "id": "blackbox",
+      "tag": "android-r1",
+      "version": "3.7.0",
+      "code": 76,
+      "bytes": 4765558,
+      "sha256": "6bfb31efe84c82f02dcb653b138b7fcaee42cec7c80d9158b8aae53d9ff44818",
+      "minSdk": 24,
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "iconSha256": "50d8b7e59a13ae748d7705512ed316a9ef4c0461698ad7071dc3c7a8655e57db",
+      "available": true,
+      "note": ""
+    },
+    {
+      "id": "guitune",
+      "tag": "android-r1",
+      "version": "1.3.0",
+      "code": 6,
+      "bytes": 603278,
+      "sha256": "3fdd2f553644cc2661382898953d32754e5667b33736dd8a7c14f5b8c0ddff71",
+      "minSdk": 26,
+      "abis": [],
+      "iconSha256": "1608ee49478e99327398857e1826ba6594f2a3fb6a0656830fbab4f32ea078c2",
+      "available": true,
+      "note": ""
+    },
+    {
+      "id": "sudonym",
+      "tag": "android-r1",
+      "version": "1.8.2",
+      "code": 20,
+      "bytes": 11731067,
+      "sha256": "3c9adbd81cb8eb496ade410ada46e4eea671b7b3b88d2b5946733cf63221c5af",
+      "minSdk": 28,
+      "abis": [],
+      "iconSha256": "53e7bd5ee2b9c32b4f5b66b5f4d9169c77c976c128a4ff747fb7b907ceec6751",
+      "available": true,
+      "note": ""
+    },
+    {
+      "id": "ring-the-bell",
+      "tag": "android-r1",
+      "version": "0.10.100",
+      "code": 114,
+      "bytes": 162422031,
+      "sha256": "e80620eb4f2ce0fe3b911d4f64915793dfa38cdd59b5cfedf0c35f6586f3193d",
+      "minSdk": 24,
+      "abis": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "iconSha256": "6127f5ddfec3b23dcf5a77eb0139aec4872713add789bf66f9eeb904524d8f21",
+      "available": true,
+      "note": ""
+    },
+    {
+      "id": "the-belt",
+      "tag": "android-r1",
+      "version": "0.5.93",
+      "code": 121,
+      "bytes": 97078167,
+      "sha256": "701164df8dbb15d252a19fbfd3e678dd729d2d74d5cc51a6aa24862850ee6e43",
+      "minSdk": 24,
+      "abis": [
+        "arm64-v8a"
+      ],
+      "iconSha256": "e3bcee87a7b118d627324402df671acbf9988d3bb44863227dd2ebb8a162174d",
+      "available": true,
+      "note": ""
+    }
+  ]
+}
