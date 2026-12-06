@@ -1,0 +1,4 @@
+HOBO STORE HOSTING FIXTURE
+Sample: sample-timer
+Version: 1
+For catalogue testing only. This text file is not an Android app.

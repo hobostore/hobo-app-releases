@@ -1,0 +1,4 @@
+HOBO STORE HOSTING FIXTURE
+Sample: sample-notes
+Version: 2
+For catalogue testing only. This text file is not an Android app.

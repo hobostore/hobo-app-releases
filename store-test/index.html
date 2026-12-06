@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hobo Store · Live catalogue test</title>
+<style>
+:root{color-scheme:dark;--bg:#141d2a;--panel:#1c2838;--text:#f4f7ff;--muted:#c7d4e7;--blue:#b7d5ff;--line:#445970}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{max-width:660px;margin:auto;padding:20px 18px 120px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+h1,h2,h3,p{margin:0}h1{font-size:22px;letter-spacing:-.02em}h2{font-size:30px;line-height:1.12;letter-spacing:-.035em}h3{font-size:18px}p{color:var(--muted)}small{color:var(--muted);display:block}
+.hero{isolation:isolate;overflow:hidden;position:relative;background:linear-gradient(220deg,#2b405b,#1c2838 85%);border:1px solid var(--line);border-radius:24px;padding:23px 20px;margin-bottom:16px}
+.hero:after{content:"";position:absolute;z-index:-1;width:245px;height:245px;top:-105px;right:-100px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 15px,#8cc6ff31 16px 17px);opacity:.65}
+.hero p{margin-top:8px}.status{margin:0 0 12px;font-size:14px}.card{display:grid;gap:8px;min-width:0;padding:16px;margin:12px 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(220deg,#28394e,var(--panel));animation:rise .18s ease-out}
+@keyframes rise{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+.flag{font-size:12px;font-weight:650;letter-spacing:.025em;color:var(--blue);background:#253952;border:1px solid var(--line);border-radius:99px;padding:4px 10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}
+button{min-height:44px;padding:8px 13px;border-radius:12px;border:1px solid var(--line);font:inherit;font-size:14px;font-weight:650;background:#223248;color:var(--text);cursor:pointer}
+button.primary{background:var(--blue);border-color:var(--blue);color:#101c2c}button:disabled{opacity:.54;cursor:default}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+nav{position:fixed;inset:auto 0 0;background:var(--panel);border-top:1px solid var(--line);padding:8px max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:24px}
+nav button{width:118px;max-width:42vw;background:transparent;border-color:transparent}
+nav button[aria-pressed=true]{background:linear-gradient(210deg,#334c6a,#24364c);border-color:var(--blue);color:var(--blue)}
+.actions button{justify-self:start}
+</style>
+<main>
+<header><h1>Hobo Store</h1><span class="flag">Dummy data only</span></header>
+<section class="hero"><h2 id="heading">Browse</h2><p id="sub">Explore sample listings. No apps are installed.</p></section>
+<p id="feed" class="status" role="status">Loading the live test catalogue…</p>
+<div class="actions"><button id="refresh">Check for changes</button><button id="reset">Reset simulation</button></div>
+<section id="list" aria-label="Catalogue listings"></section>
+</main>
+<nav aria-label="Store views"><button id="browse" aria-pressed="true">Browse</button><button id="updates" aria-pressed="false">Updates</button></nav>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+const scope=new URL('./',location.href);
+const state={tab:'browse',catalog:null,local:{},busy:false,applying:false,verified:''};
+const key='hobo-catalogue-dummy-v1';
+function persist(){try{localStorage.setItem(key,JSON.stringify(state.local))}catch{}}
+try{const x=JSON.parse(localStorage.getItem(key)||'{}'); for(const k of ['sample-notes','sample-timer'])if(Number.isSafeInteger(x[k])&&x[k]>0&&x[k]<1000)state.local[k]=x[k]}catch{}
+function fmt(app){return state.local[app.id]===undefined?'Not installed':state.local[app.id]<app.version?'Update available':'Up to date'}
+function validate(cat){
+ if(cat?.schema!==1||cat.environment!=='test'||!Number.isSafeInteger(cat.revision)||cat.revision<1||!Array.isArray(cat.apps)||cat.apps.length<1||cat.apps.length>10)throw Error('Invalid test catalogue');
+ const ids=new Set();
+ for(const a of cat.apps){
+  if(!a||!/^[a-z][a-z0-9-]{1,40}$/.test(a.id)||ids.has(a.id)||!Number.isSafeInteger(a.version)||a.version<1||a.version>=1000)throw Error('Invalid listing');
+  ids.add(a.id);
+  if(![a.name,a.summary,a.label,a.notes].every(v=>typeof v==='string'&&v.length&&v.length<400))throw Error('Invalid listing text');
+  const f=a.artifact;
+  if(!f||f.file!==a.id+'-v'+a.version+'.txt'||!Number.isSafeInteger(f.bytes)||f.bytes<1||f.bytes>4096||!/^[a-f0-9]{64}$/.test(f.sha256))throw Error('Invalid dummy asset');
+ }
+ return cat;
+}
+async function check(){
+ if(state.busy||state.applying)return;
+ state.busy=true;get('refresh').disabled=true;
+ get('feed').textContent='Checking the live test catalogue…';
+ try{
+  const url=new URL('catalog.json',scope);url.searchParams.set('check',Date.now());
+  const res=await fetch(url,{cache:'no-store',redirect:'error',credentials:'omit',signal:AbortSignal.timeout(8000)});
+  if(!res.ok)throw Error('HTTP '+res.status);
+  const next=validate(await res.json());
+  if(state.catalog&&next.revision<state.catalog.revision)throw Error('Received an older catalogue');
+  state.catalog=next;
+  get('feed').textContent='Live catalogue · revision '+state.catalog.revision;
+ }catch(e){get('feed').textContent=state.catalog?'Could not refresh. Showing the last checked catalogue.':'Catalogue unavailable. Tap Check for changes to retry.'}
+ finally{state.busy=false;get('refresh').disabled=false;render()}
+}
+function make(tag,text,className){
+ const e=document.createElement(tag);if(text)e.textContent=text;if(className)e.className=className;return e;
+}
+async function apply(app){
+ if(state.busy||state.applying)return;
+ state.applying=true;state.verified='Checking '+app.name+'…';render();
+ try{
+  const f=app.artifact,res=await fetch(new URL(f.file,scope),{cache:'no-store',redirect:'error',credentials:'omit',signal:AbortSignal.timeout(8000)});
+  if(!res.ok)throw Error('Download failed');
+  const bytes=await res.arrayBuffer();
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+  if(bytes.byteLength!==f.bytes||hash!==f.sha256)throw Error('File did not match catalogue');
+  state.local[app.id]=app.version;persist();
+  state.verified=app.name+' '+app.label+' verified. Simulation updated; nothing installed.';
+ }catch(e){state.verified='Test file could not be verified. Simulation left unchanged.'}
+ finally{state.applying=false;render()}
+}
+function render(){
+ const list=get('list');list.replaceChildren();
+ get('refresh').disabled=state.busy||state.applying;get('reset').disabled=state.applying;
+ const update=state.tab==='updates';
+ get('heading').textContent=update?'Updates':'Browse';
+ get('sub').textContent=update?'Check what changed for simulated installs.':'Explore sample listings. No apps are installed.';
+ get('browse').setAttribute('aria-pressed',String(!update));get('updates').setAttribute('aria-pressed',String(update));
+ if(state.verified){const msg=make('div',state.verified,'card');msg.setAttribute('role','status');list.append(msg)}
+ if(!state.catalog)return;
+ const apps=state.catalog.apps.filter(a=>!update||fmt(a)==='Update available');
+ if(!apps.length){const card=make('article',null,'card');card.append(make('h3','No updates available'),make('p','Add a dummy app in Browse to test update detection.'));list.append(card);return}
+ for(const a of apps){
+  const card=make('article',null,'card');
+  card.append(make('h3',a.name),make('p',a.summary),make('small','Version '+a.label+' · '+fmt(a)),make('small',a.notes));
+  if(fmt(a)!=='Up to date'){
+    const actions=make('div',null,'actions');
+    const button=make('button',state.local[a.id]===undefined?'Simulate install':'Verify dummy update','primary');
+    button.disabled=state.busy||state.applying;button.addEventListener('click',()=>apply(a));actions.append(button);card.append(actions);
+  }
+  list.append(card);
+ }
+}
+get('browse').onclick=()=>{state.tab='browse';render()};
+get('updates').onclick=()=>{state.tab='updates';render()};
+get('refresh').onclick=check;
+get('reset').onclick=()=>{if(state.applying)return;state.local={};state.verified='Simulation reset.';persist();render()};
+check();
+</script>
+</html>

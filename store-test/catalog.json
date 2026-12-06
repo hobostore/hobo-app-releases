@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "environment": "test",
+  "revision": 1,
+  "apps": [
+    {
+      "id": "sample-notes",
+      "name": "Sample Notes",
+      "summary": "A dummy listing for testing updates.",
+      "version": 1,
+      "label": "1.0",
+      "notes": "Initial sample release.",
+      "artifact": {
+        "file": "sample-notes-v1.txt",
+        "bytes": 125,
+        "sha256": "6415ec03a6c55c870c67f2210d6e52f2cae1fdbf0d4bc1ec4425b011495612ed"
+      }
+    },
+    {
+      "id": "sample-timer",
+      "name": "Sample Timer",
+      "summary": "A dummy listing for testing Browse.",
+      "version": 1,
+      "label": "1.0",
+      "notes": "Initial sample release.",
+      "artifact": {
+        "file": "sample-timer-v1.txt",
+        "bytes": 125,
+        "sha256": "9d324bd4c395213af39b5494b25c049552c98b5f0886dd0732191b0660483d42"
+      }
+    }
+  ]
+}
