@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "environment": "test",
-  "revision": 1,
+  "revision": 2,
   "apps": [
     {
       "id": "sample-notes",
       "name": "Sample Notes",
       "summary": "A dummy listing for testing updates.",
-      "version": 1,
-      "label": "1.0",
-      "notes": "Initial sample release.",
+      "version": 2,
+      "label": "2.0",
+      "notes": "Sample update from version 1 to 2.",
       "artifact": {
-        "file": "sample-notes-v1.txt",
+        "file": "sample-notes-v2.txt",
         "bytes": 125,
-        "sha256": "6415ec03a6c55c870c67f2210d6e52f2cae1fdbf0d4bc1ec4425b011495612ed"
+        "sha256": "d202410f06e740cf1254c2a0224c503387b708a55774a2d46767613400e3c878"
       }
     },
     {
