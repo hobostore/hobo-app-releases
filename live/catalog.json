@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 1,
+  "revision": 2,
   "apps": [
     {
       "id": "yak",
@@ -46,11 +46,11 @@
     },
     {
       "id": "sudonym",
-      "tag": "android-r1",
-      "version": "1.8.2",
-      "code": 20,
-      "bytes": 11731067,
-      "sha256": "3c9adbd81cb8eb496ade410ada46e4eea671b7b3b88d2b5946733cf63221c5af",
+      "tag": "android-r2",
+      "version": "1.8.3",
+      "code": 21,
+      "bytes": 11749113,
+      "sha256": "1e9e391312e3314889c73067eda3eefce45abdc7338a97e8da56e60868e94639",
       "minSdk": 28,
       "abis": [],
       "iconSha256": "53e7bd5ee2b9c32b4f5b66b5f4d9169c77c976c128a4ff747fb7b907ceec6751",
