@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "hobo-store",
+  "tag": "store-v0.1.10",
+  "version": "0.1.10",
+  "code": 11,
+  "bytes": 8281051,
+  "sha256": "83f64bc581719bc5f4f5dd6824d53175a951e2946aa068fa0a34497a203564b7",
+  "minSdk": 26,
+  "abis": []
+}
