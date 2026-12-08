@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 2,
+  "revision": 3,
   "apps": [
     {
       "id": "yak",
@@ -17,11 +17,11 @@
     },
     {
       "id": "blackbox",
-      "tag": "android-r1",
-      "version": "3.7.0",
-      "code": 76,
-      "bytes": 4765558,
-      "sha256": "6bfb31efe84c82f02dcb653b138b7fcaee42cec7c80d9158b8aae53d9ff44818",
+      "tag": "android-r3",
+      "version": "3.7.1",
+      "code": 77,
+      "bytes": 4786073,
+      "sha256": "559784b4f9e6d4886b08379d21be067683228dfca6441c82aaa5a756d243b899",
       "minSdk": 24,
       "abis": [
         "arm64-v8a",
@@ -29,7 +29,7 @@
       ],
       "iconSha256": "50d8b7e59a13ae748d7705512ed316a9ef4c0461698ad7071dc3c7a8655e57db",
       "available": true,
-      "note": ""
+      "note": "Privacy update: removes legacy launcher access to watch history. Continue Watching inside BlackBox is unchanged."
     },
     {
       "id": "guitune",
@@ -82,7 +82,8 @@
       "sha256": "701164df8dbb15d252a19fbfd3e678dd729d2d74d5cc51a6aa24862850ee6e43",
       "minSdk": 24,
       "abis": [
-        "arm64-v8a"
+        "arm64-v8a",
+        "x86_64"
       ],
       "iconSha256": "e3bcee87a7b118d627324402df671acbf9988d3bb44863227dd2ebb8a162174d",
       "available": true,
