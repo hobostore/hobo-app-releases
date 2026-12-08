@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 3,
+  "revision": 4,
   "apps": [
     {
       "id": "yak",
@@ -82,8 +82,7 @@
       "sha256": "701164df8dbb15d252a19fbfd3e678dd729d2d74d5cc51a6aa24862850ee6e43",
       "minSdk": 24,
       "abis": [
-        "arm64-v8a",
-        "x86_64"
+        "arm64-v8a"
       ],
       "iconSha256": "e3bcee87a7b118d627324402df671acbf9988d3bb44863227dd2ebb8a162174d",
       "available": true,
