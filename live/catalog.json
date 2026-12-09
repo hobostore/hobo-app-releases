@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "revision": 4,
+  "revision": 5,
   "apps": [
     {
       "id": "yak",
-      "tag": "android-r1",
-      "version": "1.0.12",
-      "code": 13,
-      "bytes": 1124240,
-      "sha256": "9bd530e4cb612b9eafb4fc5c1257e34dbabd2d0c73af5be20070118c746fd78b",
+      "tag": "android-r5",
+      "version": "1.0.13",
+      "code": 14,
+      "bytes": 1128428,
+      "sha256": "fe47a4304b0239ce4f76df33f3dbe3b09c6a751331a6f4bb66bd3cb10fad60b0",
       "minSdk": 26,
       "abis": [],
       "iconSha256": "ff55ad704fdc51ae58fcedaf56e42fcebcf5599a635d632caf25f8c5291b4af2",
       "available": true,
-      "note": ""
+      "note": "Improves keyboard startup and input recovery when fields change."
     },
     {
       "id": "blackbox",
