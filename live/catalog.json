@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "revision": 5,
+  "revision": 6,
   "apps": [
     {
       "id": "yak",
-      "tag": "android-r5",
-      "version": "1.0.13",
-      "code": 14,
-      "bytes": 1128428,
-      "sha256": "fe47a4304b0239ce4f76df33f3dbe3b09c6a751331a6f4bb66bd3cb10fad60b0",
+      "tag": "android-r6",
+      "version": "1.0.15",
+      "code": 16,
+      "bytes": 2494569,
+      "sha256": "447e2f9039094ccf79e7be040c8234f1d9552a2a307864920a023047985bb830",
       "minSdk": 26,
       "abis": [],
       "iconSha256": "ff55ad704fdc51ae58fcedaf56e42fcebcf5599a635d632caf25f8c5291b4af2",
       "available": true,
-      "note": "Improves keyboard startup and input recovery when fields change."
+      "note": "Improves autocorrect for off-centre taps using nearby words. Fixes ans → and."
     },
     {
       "id": "blackbox",
