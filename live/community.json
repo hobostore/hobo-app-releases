@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 1,
+  "revision": 2,
   "apps": [
     {
       "id": "morphe-manager",
@@ -24,6 +24,35 @@
       "available": true,
       "note": "",
       "iconSha256": "0d63bf43db9eb9f3dfbe6ba425f15effe5382c7a9452a862e93cfc91d9035914",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ]
+    },
+    {
+      "id": "revenge-manager",
+      "name": "Revenge Manager",
+      "short": "By revenge-mod · GitHub",
+      "kind": "App",
+      "category": "Utilities",
+      "description": "The official Android manager for Revenge, a third-party Discord mod. Hobo Store downloads the original signed Manager APK from the developer’s GitHub release.",
+      "notes": "Switched the app’s networking library to OkHttp.",
+      "repo": "revenge-mod/revenge-manager",
+      "tag": "v1.3.2",
+      "asset": "revenge-manager-1.3.2.apk",
+      "version": "1.3.2",
+      "code": 132,
+      "floor": 132,
+      "bytes": 16781250,
+      "sha256": "d5b9574bdf85d83b098cf2138bfe85d19732bb77d9e806321b207e3a06531273",
+      "signer": "6be2a355199856195b509d4f5e331f4a908c50c0b06cc50d5037245a8be12643",
+      "package": "app.revenge.manager",
+      "minSdk": 28,
+      "available": true,
+      "note": "",
+      "iconSha256": "1516a3e73cb3d23beb72facd49eee39fc0235949bb2f8075b1c7c00ce8ed86a6",
       "abis": [
         "arm64-v8a",
         "armeabi-v7a",
