@@ -1,0 +1,107 @@
+name: Hobo Store Releases
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Check a draft, publish a reviewed draft, or redeploy Pages only
+        required: true
+        type: choice
+        default: check
+        options: [check, publish, redeploy]
+      tag:
+        description: Draft release tag (android-rN), required for check/publish
+        type: string
+      apk:
+        description: Exact release APK filename, required for check/publish
+        type: string
+      sha256:
+        description: Reviewed APK SHA-256, required for check/publish
+        type: string
+permissions: {}
+concurrency:
+  group: hobo-main-pages
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.repository == 'hobostore/hobo-app-releases' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.mode == 'check'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: bash release-tools/publish.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: check
+          TAG: ${{ inputs.tag }}
+          APK_NAME: ${{ inputs.apk }}
+          APK_SHA: ${{ inputs.sha256 }}
+  publish:
+    if: github.repository == 'hobostore/hobo-app-releases' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.mode == 'publish' && github.actor == 'hobostore' && github.triggering_actor == 'hobostore'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      pages: read
+    outputs:
+      sha: ${{ steps.release.outputs.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+      - id: release
+        run: bash release-tools/publish.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: publish
+          TAG: ${{ inputs.tag }}
+          APK_NAME: ${{ inputs.apk }}
+          APK_SHA: ${{ inputs.sha256 }}
+          PAGES_BASELINE_VERIFIED: ${{ vars.HOBO_PAGES_BASELINE_VERIFIED }}
+  pages:
+    if: always() && github.repository == 'hobostore/hobo-app-releases' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || (inputs.mode == 'redeploy' && github.actor == 'hobostore') || (inputs.mode == 'publish' && needs.publish.result == 'success' && needs.publish.outputs.sha != ''))
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ needs.publish.outputs.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" = workflow
+          mkdir _pages-input
+          cp -a -- live store-test README.md _pages-input/
+          if test -f index.html; then cp index.html _pages-input/; fi
+          test -z "$(find _pages-input -type l -print -quit)"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+        with:
+          source: ./_pages-input
+          destination: ./_site
+      - run: |
+          set -euo pipefail
+          for file in live/index.html live/catalog.json live/community.json live/store-update.json live/store-update-v2.json store-test/catalog.json; do
+            cmp "$file" "_site/$file"
+          done
+          if test -f live/studio-apps.json; then cmp live/studio-apps.json _site/live/studio-apps.json; fi
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: ./_site
+      - id: deploy
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+      - run: bash release-tools/check-pages.sh
