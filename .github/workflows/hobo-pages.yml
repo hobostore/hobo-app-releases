@@ -25,11 +25,12 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'hobostore/hobo-app-releases' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.mode == 'check'
+    if: github.repository == 'hobostore/hobo-app-releases' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.mode == 'check' && github.actor == 'hobostore' && github.triggering_actor == 'hobostore'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
-      contents: read
+      # GitHub exposes draft release assets only to a token with write access.
+      contents: write
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
