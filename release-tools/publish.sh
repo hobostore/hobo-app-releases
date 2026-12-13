@@ -6,7 +6,13 @@ set -euo pipefail
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 mkdir "$tmp/draft"
-tools=$(find "$ANDROID_HOME/build-tools" -maxdepth 2 -name aapt2 -type f -executable -print | sort -Vr | head -1)
+buildtools="$ANDROID_HOME/build-tools/34.0.0"
+if [[ ! -x "$buildtools/aapt2" ]]; then
+  sdkmanager=$(command -v sdkmanager || true)
+  [[ -n "$sdkmanager" ]] || sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+  "$sdkmanager" --sdk_root="$ANDROID_HOME" "build-tools;34.0.0" </dev/null
+fi
+tools="$buildtools/aapt2"
 [[ -x "$tools" && -f "${tools%/*}/lib/apksigner.jar" ]]
 gh release view "$TAG" --json tagName,isDraft,isPrerelease,assets > "$tmp/release.json"
 python release-tools/review.py "$tmp/release.json" "$TAG" "$APK_NAME" "$APK_SHA"
