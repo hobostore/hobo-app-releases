@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 6,
+  "revision": 7,
   "apps": [
     {
       "id": "yak",
@@ -13,7 +13,7 @@
       "abis": [],
       "iconSha256": "ff55ad704fdc51ae58fcedaf56e42fcebcf5599a635d632caf25f8c5291b4af2",
       "available": true,
-      "note": "Improves autocorrect for off-centre taps using nearby words. Fixes ans → and."
+      "note": "Improves autocorrect for off-centre taps using nearby words. Fixes ans \u2192 and."
     },
     {
       "id": "blackbox",
@@ -46,16 +46,16 @@
     },
     {
       "id": "sudonym",
-      "tag": "android-r2",
-      "version": "1.8.3",
-      "code": 21,
+      "tag": "android-r10",
+      "version": "1.8.4",
+      "code": 22,
       "bytes": 11749113,
-      "sha256": "1e9e391312e3314889c73067eda3eefce45abdc7338a97e8da56e60868e94639",
+      "sha256": "d007b2afcf4d72db9b397e85c8da76b2a6c41a0206c3b84200ed48b46ecac135",
       "minSdk": 28,
       "abis": [],
       "iconSha256": "53e7bd5ee2b9c32b4f5b66b5f4d9169c77c976c128a4ff747fb7b907ceec6751",
       "available": true,
-      "note": ""
+      "note": "Desktop icons now snap to a grid. The recent apps row is tighter, scrolls sideways and has six more slots."
     },
     {
       "id": "ring-the-bell",
