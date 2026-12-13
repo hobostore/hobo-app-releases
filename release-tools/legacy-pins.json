@@ -1,0 +1,32 @@
+{
+  "yak": {
+    "package": "au.wattle.keys.tap",
+    "signer": "4776be22c6d8dba41b1ee94f015f172c17438123a7a6c94dcea5d56b2a5edf5f",
+    "floor": 13
+  },
+  "blackbox": {
+    "package": "com.blackbox.app",
+    "signer": "9e216baa1c9e6612461c94d3d598d08e32d08ae6d12facdf56dc0358b963d879",
+    "floor": 76
+  },
+  "guitune": {
+    "package": "social.hobo.stringlight",
+    "signer": "37abae2ff7a22ff178a8b478b869ecd7455dc092946d773b2daf61d1425e3ce6",
+    "floor": 6
+  },
+  "sudonym": {
+    "package": "studio.sudonym.home",
+    "signer": "a6850ca169b6dc2c7625e95e4a8aac6a397a44248141bf35baf5e7fce0802032",
+    "floor": 20
+  },
+  "ring-the-bell": {
+    "package": "social.hobo.afterthebell.props102",
+    "signer": "f6f1d89d58da7bec0cd8eafc66681c18d6c9c50103f01f8d6de7087fd142c61b",
+    "floor": 114
+  },
+  "the-belt": {
+    "package": "org.waracing.vehiclelab.vulkan",
+    "signer": "34d2da5d22488b4e897ee2bf55c30da55407b69cc5f1641ed8e48503b62a4880",
+    "floor": 121
+  }
+}
