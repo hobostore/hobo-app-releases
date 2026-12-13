@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 2,
+  "revision": 3,
   "apps": [
     {
       "id": "inkframe",
@@ -48,6 +48,37 @@
       "package": "social.hobo.inkframe.formats",
       "signer": "bc0d0fd3d52cff7f27b850e6057fdbbb939f08d42e002ed55b756d74736be832",
       "floor": 6
+    },
+    {
+      "id": "hobo-cut",
+      "name": "Hobo Cut",
+      "short": "Offline video editor",
+      "kind": "App",
+      "category": "Video",
+      "initials": "HC",
+      "color": "#AEDAFE",
+      "tagline": "Cut, layer and caption your videos.",
+      "description": "An independent, open-source Android fork of Concat. Edit with a multitrack timeline, captions, keyframes and visual effects. Hobo Cut installs separately from the official Concat app. Corresponding source and licence: https://github.com/hobostore/Concat/releases/tag/hobo-cut-v0.2.14-hobo.1",
+      "notes": "Initial Hobo Cut release. Timeline thumbnails no longer block edits, previews use less memory, and exports wait for pending changes.",
+      "gallery": "single",
+      "artwork": "Hobo Cut app icon.",
+      "images": [],
+      "screens": [],
+      "tag": "android-r9",
+      "version": "0.2.14-hobo.1",
+      "code": 16777742,
+      "bytes": 47940791,
+      "sha256": "5253711ccb1f35c847d30c08d80e3f4e4d10b5f523f46fb9bf9cb487bd52a5e2",
+      "minSdk": 26,
+      "abis": [
+        "arm64-v8a"
+      ],
+      "iconSha256": "4275dc7332eef302154fde9ca49e09c882be3bdebfe882b9ba26925a83e02dde",
+      "available": true,
+      "note": "Initial Hobo Cut release. Timeline thumbnails no longer block edits, previews use less memory, and exports wait for pending changes.",
+      "package": "social.hobo.cut",
+      "signer": "12ed0a3a7806e988d9ce7e6a1c940d4a62ba2790ae833eb1a62471499fd5c39c",
+      "floor": 16777742
     }
   ]
 }
