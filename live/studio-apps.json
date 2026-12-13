@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 1,
+  "revision": 2,
   "apps": [
     {
       "id": "inkframe",
@@ -12,7 +12,7 @@
       "color": "#8BD0FF",
       "tagline": "Give your photos type that stands out.",
       "description": "Build editable posters, covers and images with typography effects, drawing and layers. Import common image formats and selected PSD, TIFF and AVIF files. Build your own multi-colour gradients, crop images to a new canvas, and tune photo layers without changing their originals. Works offline; export PNG, JPEG or WebP.",
-      "notes": "First Hobo Store release. Editable typography, custom gradients, image backgrounds and 13 non-destructive photo adjustments.",
+      "notes": "Open Inkframe from the app list to start with a blank canvas. If a project was open, choose Start blank or Resume previous. Starting blank keeps the previous project saved.",
       "gallery": "paired",
       "artwork": "Two panels with actual Inkframe editor captures.",
       "images": [
@@ -35,16 +35,16 @@
           "label": "Inkframe Background studio"
         }
       ],
-      "tag": "android-r7",
-      "version": "0.2.4",
-      "code": 6,
+      "tag": "android-r8",
+      "version": "0.2.5",
+      "code": 7,
       "bytes": 3245466,
-      "sha256": "a47a4962a18b2c831a3530fcba272e14e068ca281f8f9ba837905c5bf94885a0",
+      "sha256": "9d665c88ea66d083868c6401d8c25555505d118c6d2d283c93102660448ef943",
       "minSdk": 26,
       "abis": [],
       "iconSha256": "d2565e9b4b9be0e8cf367b350e9baa3750ffbbf00697cf49a5256429715b1c0d",
       "available": true,
-      "note": "First Hobo Store release. Editable typography, custom gradients, image backgrounds and 13 non-destructive photo adjustments.",
+      "note": "Open Inkframe from the app list to start with a blank canvas. If a project was open, choose Start blank or Resume previous. Starting blank keeps the previous project saved.",
       "package": "social.hobo.inkframe.formats",
       "signer": "bc0d0fd3d52cff7f27b850e6057fdbbb939f08d42e002ed55b756d74736be832",
       "floor": 6
