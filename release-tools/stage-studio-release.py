@@ -40,7 +40,7 @@ pkg,code,version=re.search(r"^package: name='([^']+)' versionCode='(\d+)' versio
 require(re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*){1,12}',pkg) and len(pkg)<=180 and not (pkg=='social.hobo.store' or pkg.startswith('social.hobo.store.')),'Protected or invalid Android package')
 require(0<int(code)<=2100000000 and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9.+ -]{0,29}',version),'Invalid version')
 require('application-debuggable' not in badging and 'launchable-activity:' in badging,'A non-debuggable installable app with a launcher is required')
-sdk=int(re.search(r"^sdkVersion:'(\d+)'",badging,re.M)[1])
+sdk=int(re.search(r"^(?:sdkVersion|minSdkVersion):'(\d+)'",badging,re.M)[1])
 require(1<=sdk<=100 and 0<a.apk.stat().st_size<=2147483647,'Invalid Android minimum or APK size')
 certs=subprocess.check_output(['java','-jar',a.apksigner_jar,'verify','--verbose','--print-certs',str(a.apk)],text=True)
 signers=re.findall(r'Signer #\d+ certificate SHA-256 digest: ([a-f0-9]{64})',certs)
