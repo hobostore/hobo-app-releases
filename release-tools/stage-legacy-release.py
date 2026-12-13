@@ -23,8 +23,13 @@ require(pkg==pin['package'] and max(pin['floor'],before['code']+1)<=int(code)<=2
 require('application-debuggable' not in info and 'launchable-activity:' in info,'Require a release APK with a launcher')
 require(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9.+ -]{0,29}',version),'Invalid version name')
 sdk=int(re.search(r"^(?:sdkVersion|minSdkVersion):'(\d+)'",info,re.M)[1]);require(1<=sdk<=100,'Invalid Android SDK')
-cert=subprocess.check_output(['java','-jar',a.apksigner_jar,'verify','--verbose','--print-certs',str(a.apk)],text=True)
-require(re.findall(r'Signer #\d+ certificate SHA-256 digest: ([a-f0-9]{64})',cert)==[pin['signer']] and 'APK Signature Scheme v2): true' in cert,'The APK does not match the original v2 signer')
+verify=['java','-jar',a.apksigner_jar,'verify','--verbose','--print-certs']
+cert=subprocess.check_output([*verify,str(a.apk)],text=True)
+v2=subprocess.check_output([*verify,'--min-sdk-version','27','--max-sdk-version','27',str(a.apk)],text=True)
+# Android 28+ may select v3 and leave v2 unreported. Verify each path against the same pin.
+for result in (cert,v2):
+ require(re.findall(r'Signer #\d+ certificate SHA-256 digest: ([a-f0-9]{64})',result)==[pin['signer']],'The APK does not match the original signer')
+require('APK Signature Scheme v2): true' in v2,'The APK must verify with APK Signature Scheme v2')
 with zipfile.ZipFile(a.apk) as z:abis=sorted({x.split('/')[1] for x in z.namelist() if re.fullmatch(r'lib/[^/]+/[^/]+\.so',x)})
 require(set(abis)<={'arm64-v8a','armeabi-v7a','x86','x86_64','riscv64'},'Unexpected ABI')
 data=a.icon.read_bytes()
