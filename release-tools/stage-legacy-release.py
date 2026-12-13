@@ -22,7 +22,7 @@ pkg,code,version=re.search(r"^package: name='([^']+)' versionCode='(\d+)' versio
 require(pkg==pin['package'] and max(pin['floor'],before['code']+1)<=int(code)<=2100000000,'Expected the original package and a higher Android version code')
 require('application-debuggable' not in info and 'launchable-activity:' in info,'Require a release APK with a launcher')
 require(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9.+ -]{0,29}',version),'Invalid version name')
-sdk=int(re.search(r"^sdkVersion:'(\d+)'",info,re.M)[1]);require(1<=sdk<=100,'Invalid Android SDK')
+sdk=int(re.search(r"^(?:sdkVersion|minSdkVersion):'(\d+)'",info,re.M)[1]);require(1<=sdk<=100,'Invalid Android SDK')
 cert=subprocess.check_output(['java','-jar',a.apksigner_jar,'verify','--verbose','--print-certs',str(a.apk)],text=True)
 require(re.findall(r'Signer #\d+ certificate SHA-256 digest: ([a-f0-9]{64})',cert)==[pin['signer']] and 'APK Signature Scheme v2): true' in cert,'The APK does not match the original v2 signer')
 with zipfile.ZipFile(a.apk) as z:abis=sorted({x.split('/')[1] for x in z.namelist() if re.fullmatch(r'lib/[^/]+/[^/]+\.so',x)})
