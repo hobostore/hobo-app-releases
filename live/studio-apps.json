@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "apps": [
+    {
+      "id": "inkframe",
+      "name": "Inkframe",
+      "short": "Offline photo & type studio",
+      "kind": "App",
+      "category": "Photography",
+      "initials": "I",
+      "color": "#8BD0FF",
+      "tagline": "Give your photos type that stands out.",
+      "description": "Build editable posters, covers and images with typography effects, drawing and layers. Import common image formats and selected PSD, TIFF and AVIF files. Build your own multi-colour gradients, crop images to a new canvas, and tune photo layers without changing their originals. Works offline; export PNG, JPEG or WebP.",
+      "notes": "First Hobo Store release. Editable typography, custom gradients, image backgrounds and 13 non-destructive photo adjustments.",
+      "gallery": "paired",
+      "artwork": "Two panels with actual Inkframe editor captures.",
+      "images": [
+        {
+          "file": "inkframe-inkframe-promo-1-54cab121ec6527c7e78141b2bf94c2fef60cceeb794b1aec294f9f00b68809e1.webp",
+          "label": "Inkframe typography and effects, left panel"
+        },
+        {
+          "file": "inkframe-inkframe-promo-2-77ca5a7467bf66faa93ebe09d28e139946d099a82fbd35a515c24bbd67dd97df.webp",
+          "label": "Inkframe backgrounds and gradients, right panel"
+        }
+      ],
+      "screens": [
+        {
+          "file": "inkframe-inkframe-type-effd856f5b195511a2059369a9c7b31678b601fecf7de8c4c59d84bad26c3b81.webp",
+          "label": "Inkframe typography tools"
+        },
+        {
+          "file": "inkframe-inkframe-background-f32d9ae987c751b8bc6cc41e06edd1741d08945b14c3268b6a8dbb5270141a76.webp",
+          "label": "Inkframe Background studio"
+        }
+      ],
+      "tag": "android-r7",
+      "version": "0.2.4",
+      "code": 6,
+      "bytes": 3245466,
+      "sha256": "a47a4962a18b2c831a3530fcba272e14e068ca281f8f9ba837905c5bf94885a0",
+      "minSdk": 26,
+      "abis": [],
+      "iconSha256": "d2565e9b4b9be0e8cf367b350e9baa3750ffbbf00697cf49a5256429715b1c0d",
+      "available": true,
+      "note": "First Hobo Store release. Editable typography, custom gradients, image backgrounds and 13 non-destructive photo adjustments.",
+      "package": "social.hobo.inkframe.formats",
+      "signer": "bc0d0fd3d52cff7f27b850e6057fdbbb939f08d42e002ed55b756d74736be832",
+      "floor": 6
+    }
+  ]
+}
