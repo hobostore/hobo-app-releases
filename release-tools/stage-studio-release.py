@@ -56,7 +56,18 @@ before=next((x for x in old['apps'] if x['id']==id),None)
 require(len({x['id'] for x in old['apps']})==len(old['apps']) and len({x['package'] for x in old['apps']})==len(old['apps']),'Previous catalogue has duplicates')
 require(all(x['id']==id or x['package']!=pkg for x in old['apps']),'Package is already assigned to another listing')
 if before:
- require((before['package'],before['signer'])==(pkg,signers[0]),'Package or signing certificate changed')
+ # One exact owner-approved Hobo Cut reinstall, not a general signer override.
+ same_signer=(before['package'],before['signer'])==(pkg,signers[0])
+ approved_reinstall=(
+  id=='hobo-cut' and before['package']==pkg=='social.hobo.cut'
+  and before['tag']=='android-r9' and before['code']==16777742
+  and before['signer']=='12ed0a3a7806e988d9ce7e6a1c940d4a62ba2790ae833eb1a62471499fd5c39c'
+  and before['sha256']=='5253711ccb1f35c847d30c08d80e3f4e4d10b5f523f46fb9bf9cb487bd52a5e2'
+  and a.tag=='android-r11' and int(code)==16777748 and version=='0.2.14-hobo.7'
+  and signers[0]=='446a21e4cad2f83bb4c5e8d1dd25df31c0f331495e4a452145f3c5c7297aa0f0'
+  and digest(a.apk)=='51e4991649627205572862efca40d1bd03671bf139407a0de86e9f49d42d6e30'
+  and listing['notes'].startswith('Reinstall required'))
+ require(same_signer or approved_reinstall,'Package or signing certificate changed')
  require(int(code)>before['code'] and a.tag!=before['tag'],'Updates must have a higher version code and a new release tag')
 floor=before['floor'] if before else int(code)
 live=a.out/'live'; release=a.out/'releases'/a.tag
