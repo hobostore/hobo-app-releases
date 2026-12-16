@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 3,
+  "revision": 4,
   "apps": [
     {
       "id": "inkframe",
@@ -55,29 +55,29 @@
       "short": "Offline video editor",
       "kind": "App",
       "category": "Video",
+      "tagline": "Older installs need a one-time reinstall.",
+      "description": "An independent, open-source Android fork of Concat. Edit with a multitrack timeline, captions, keyframes and effects. If you have the old Hobo Cut, preserve projects and settings before uninstalling. Corresponding source: https://github.com/hobostore/Concat/releases/tag/hobo-cut-v0.2.14-hobo.7",
+      "notes": "Reinstall required for the old build. Save your work before uninstalling. Match recording keeps your video shape, including Motorola Edge 70 recordings.",
+      "artwork": "Hobo Cut app icon.",
       "initials": "HC",
       "color": "#AEDAFE",
-      "tagline": "Cut, layer and caption your videos.",
-      "description": "An independent, open-source Android fork of Concat. Edit with a multitrack timeline, captions, keyframes and visual effects. Hobo Cut installs separately from the official Concat app. Corresponding source and licence: https://github.com/hobostore/Concat/releases/tag/hobo-cut-v0.2.14-hobo.1",
-      "notes": "Initial Hobo Cut release. Timeline thumbnails no longer block edits, previews use less memory, and exports wait for pending changes.",
       "gallery": "single",
-      "artwork": "Hobo Cut app icon.",
       "images": [],
       "screens": [],
-      "tag": "android-r9",
-      "version": "0.2.14-hobo.1",
-      "code": 16777742,
-      "bytes": 47940791,
-      "sha256": "5253711ccb1f35c847d30c08d80e3f4e4d10b5f523f46fb9bf9cb487bd52a5e2",
+      "tag": "android-r11",
+      "version": "0.2.14-hobo.7",
+      "code": 16777748,
+      "bytes": 48002032,
+      "sha256": "51e4991649627205572862efca40d1bd03671bf139407a0de86e9f49d42d6e30",
       "minSdk": 26,
       "abis": [
         "arm64-v8a"
       ],
       "iconSha256": "4275dc7332eef302154fde9ca49e09c882be3bdebfe882b9ba26925a83e02dde",
       "available": true,
-      "note": "Initial Hobo Cut release. Timeline thumbnails no longer block edits, previews use less memory, and exports wait for pending changes.",
+      "note": "Reinstall required for the old build. Save your work before uninstalling. Match recording keeps your video shape, including Motorola Edge 70 recordings.",
       "package": "social.hobo.cut",
-      "signer": "12ed0a3a7806e988d9ce7e6a1c940d4a62ba2790ae833eb1a62471499fd5c39c",
+      "signer": "446a21e4cad2f83bb4c5e8d1dd25df31c0f331495e4a452145f3c5c7297aa0f0",
       "floor": 16777742
     }
   ]
